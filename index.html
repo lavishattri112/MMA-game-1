@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <title>Octagon MMA Championship</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">O</span><div><b>OCTAGON MMA</b><small>FIGHT CHAMPIONSHIP</small></div></div>
+      <div class="profile"><span class="flag" id="profileFlag">🇮🇳</span><span>PLAYER 01</span><b>LVL 1</b></div>
+    </header>
+
+    <section id="lobby" class="screen active">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">THE CAGE IS YOURS</p>
+          <h1>MAKE YOUR<br><em>LEGACY.</em></h1>
+          <p class="muted">Train hard. Fight smart. Become champion.</p>
+          <button class="primary" id="toModes">ENTER THE OCTAGON <span>→</span></button>
+        </div>
+        <div class="fighter-art" aria-label="Stylized MMA fighter illustration">
+          <div class="fighter-shadow"></div><div class="fighter-head"></div>
+          <div class="fighter-body"></div><div class="arm arm-left"></div><div class="arm arm-right"></div>
+          <div class="glove glove-left"></div><div class="glove glove-right"></div>
+          <div class="fighter-legs"></div>
+          <span class="art-tag">INDIA • CONTENDER</span>
+        </div>
+      </div>
+      <div class="lobby-grid">
+        <button class="tile" data-screen="countries"><span>🌍</span><b>COUNTRY</b><small id="countryLabel">India</small></button>
+        <button class="tile" data-screen="modes"><span>🥊</span><b>FIGHT MODES</b><small>Career · Arcade · VS</small></button>
+        <button class="tile" data-screen="training"><span>🏋️</span><b>TRAINING</b><small>Practice your skills</small></button>
+      </div>
+    </section>
+
+    <section id="countries" class="screen panel-screen">
+      <button class="back" data-screen="lobby">← BACK</button>
+      <p class="eyebrow">REPRESENT YOUR NATION</p><h2>CHOOSE YOUR <em>COUNTRY</em></h2>
+      <div class="country-grid" id="countryGrid"></div>
+      <button class="primary" id="confirmCountry">CONFIRM COUNTRY</button>
+    </section>
+
+    <section id="modes" class="screen panel-screen">
+      <button class="back" data-screen="lobby">← BACK</button>
+      <p class="eyebrow">PICK YOUR CHALLENGE</p><h2>FIGHT <em>MODES</em></h2>
+      <div class="mode-grid">
+        <button class="mode-card selected" data-mode="career"><span>🏆</span><b>CAREER</b><small>Rise through the ranks</small></button>
+        <button class="mode-card" data-mode="arcade"><span>⚡</span><b>ARCADE</b><small>Quick fight challenge</small></button>
+        <button class="mode-card" data-mode="versus"><span>⚔️</span><b>VS MODE</b><small>Face an opponent</small></button>
+      </div>
+      <button class="primary" id="startFight">START FIGHT →</button>
+    </section>
+
+    <section id="training" class="screen panel-screen">
+      <button class="back" data-screen="lobby">← BACK</button>
+      <p class="eyebrow">GET READY</p><h2>TRAINING <em>CAMP</em></h2>
+      <div class="training-box"><div class="dummy">🥊</div><div><b>COMBAT PRACTICE</b><p class="muted">Try the attack, block and movement controls in a safe practice round.</p><button class="primary" id="trainingStart">START PRACTICE</button></div></div>
+    </section>
+
+    <section id="fight" class="screen fight-screen">
+      <div class="fight-head"><button class="back" data-screen="lobby">✕ EXIT</button><div class="round">ROUND 1 <span id="timer">03:00</span></div><button class="pause" id="pauseBtn">Ⅱ</button></div>
+      <div class="arena">
+        <div class="score-row">
+          <div class="fighter-score"><b>PLAYER</b><div class="bar"><i id="playerHealth"></i></div><small>HEALTH</small></div>
+          <div class="versus">VS</div>
+          <div class="fighter-score right"><b>CPU OPPONENT</b><div class="bar"><i id="cpuHealth"></i></div><small>HEALTH</small></div>
+        </div>
+        <div class="ring-floor"></div><div class="corner corner-a"></div><div class="corner corner-b"></div>
+        <div class="combatant player"><div class="c-head"></div><div class="c-torso"></div><div class="c-arm"></div><div class="c-legs"></div><span>YOU</span></div>
+        <div class="combatant cpu"><div class="c-head"></div><div class="c-torso"></div><div class="c-arm"></div><div class="c-legs"></div><span>CPU</span></div>
+        <div id="hitText" class="hit-text"></div>
+        <div id="result" class="result hidden"><h2 id="resultTitle">VICTORY!</h2><p id="resultText">You won the round.</p><button class="primary" id="rematch">REMATCH</button><button class="back" data-screen="lobby">BACK TO LOBBY</button></div>
+      </div>
+      <div class="controls">
+        <div class="movement"><span class="control-label">MOVE</span><div class="dpad"><button data-move="left">◀</button><button data-move="up">▲</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div>
+        <div class="action-buttons">
+          <button class="action block-btn" data-action="block">BLOCK</button>
+          <button class="action kick-btn" data-action="kick">KICK</button>
+          <button class="action punch-btn" data-action="punch">PUNCH</button>
+          <button class="action heavy-btn" data-action="heavy">HEAVY</button>
+        </div>
+      </div>
+      <p class="hint">Prototype controls: tap buttons or use arrow keys + J / K / L / Space.</p>
+    </section>
+    <footer>UNOFFICIAL FAN-MADE MMA GAME PROTOTYPE · NOT AFFILIATED WITH UFC</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
